@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>TNM Dashboard – Melanoom</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{
+    --bg:#0b1020;
+    --fg:#e9ecff;
+    --muted:#aab2e6;
+    --line:#24315e;
+    --sel:#1a2550;
+    --selLine:#7aa2ff;
+    --card:#121a33;
+  }
+  body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--fg);padding:14px;margin:0;}
+  h1{font-size:18px;margin:0 0 12px 0}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start;}
+  @media (max-width:1000px){.grid{grid-template-columns:1fr}}
+
+  .section{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:12px;background:rgba(18,26,51,.28);}
+  .section > b{display:block;margin-bottom:8px;font-size:13px;}
+
+  .item, .checkRow{
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:8px 10px;
+    margin:6px 0;
+    cursor:pointer;
+    transition:background .15s,border-color .15s;
+    background:rgba(0,0,0,.10);
+    font-size:13px;
+    line-height:1.25;
+    display:flex;
+    gap:8px;
+    align-items:flex-start;
+  }
+  .item:hover, .checkRow:hover{border-color:var(--selLine)}
+  .item.active, .checkRow.active{
+    background:var(--sel);
+    border-color:var(--selLine);
+  }
+
+  .code{
+    font-weight:bold;
+    font-family:monospace;
+    display:inline-block;
+    min-width:62px;
+    font-size:15px;
+    line-height:1.1;
+    flex:0 0 auto;
+  }
+  .text{flex:1 1 auto;min-width:0}
+  .subline{margin-top:3px;color:var(--muted);font-size:12px;line-height:1.25;}
+
+  .checkRow{align-items:center;}
+  .checkRow input{margin:0 0 0 2px;flex:0 0 auto;}
+  .checkRow .text{align-items:center}
+
+  .result{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card);line-height:1.45;font-size:13px;}
+  .result h4{margin:10px 0 4px 0;font-size:13px}
+  .muted{color:var(--muted)}
+  .note{color:var(--muted);font-size:12px;line-height:1.35;margin-top:6px;}
+</style>
+</head>
+<body>
+
+<h1>TNM Dashboard – Melanoom</h1>
+
+<div class="grid">
+
+  <div class="section">
+    <b>T – Primaire tumor <span class="muted">(mm = Breslow-dikte)</span></b>
+
+    <div class="item" data-group="T" data-value="Tis" title="Tis: melanoom in situ">
+      <span class="code">Tis</span><span class="text">melanoom in situ</span>
+    </div>
+
+    <div class="item" data-group="T" data-value="T1a" title="T1a: Breslow ≤1,0 mm zonder ulceratie">
+      <span class="code">T1a</span><span class="text">Breslow ≤1,0 mm zonder ulceratie</span>
+    </div>
+
+    <div class="item" data-group="T" data-value="T1b" title="T1b: Breslow ≤1,0 mm met ulceratie">
+      <span class="code">T1b</span><span class="text">Breslow ≤1,0 mm met ulceratie</span>
+    </div>
+
+    <div class="item" data-group="T" data-value="T2a" title="T2a: Breslow 1,0–2,0 mm zonder ulceratie">
+      <span class="code">T2a</span><span class="text">Breslow 1,0–2,0 mm zonder ulceratie</span>
+    </div>
+
+    <div class="item" data-group="T" data-value="T2b" title="T2b: Breslow 1,0–2,0 mm met ulceratie">
+      <span class="code">T2b</span><span class="text">Breslow 1,0–2,0 mm met ulceratie</span>
+    </div>
+
+    <div class="item" data-group="T" data-value="T3a" title="T3a: Breslow 2,0–4,0 mm zonder ulceratie">
+      <span class="code">T3a</span><span class="text">Breslow 2,0–4,0 mm zonder ulceratie</span>
+    </div>
+
+    <div class="item" data-group="T" data-value="T3b" title="T3b: Breslow 2,0–4,0 mm met ulceratie">
+      <span class="code">T3b</span><span class="text">Breslow 2,0–4,0 mm met ulceratie</span>
+    </div>
+
+    <div class="item" data-group="T" data-value="T4a" title="T4a: Breslow >4,0 mm zonder ulceratie">
+      <span class="code">T4a</span><span class="text">Breslow &gt;4,0 mm zonder ulceratie</span>
+    </div>
+
+    <div class="item" data-group="T" data-value="T4b" title="T4b: Breslow >4,0 mm met ulceratie">
+      <span class="code">T4b</span><span class="text">Breslow &gt;4,0 mm met ulceratie</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <b>N – Regionale lymfeklieren</b>
+
+    <div class="item" data-group="N" data-value="NX" title="NX: regionale lymfeklieren kunnen niet worden bepaald">
+      <span class="code">NX</span><span class="text">regionale lymfeklieren kunnen niet worden bepaald</span>
+    </div>
+
+    <div class="item" data-group="N" data-value="N0" title="N0: geen regionale lymfekliermetastasen">
+      <span class="code">N0</span><span class="text">geen regionale lymfekliermetastasen</span>
+    </div>
+
+    <div class="item" data-group="N" data-value="N1a"
+         title="N1: metastase in één regionale lymfeklier of locoregionale metastase zonder lymfekliermetastasen — N1a: micrometastase (klinisch occult)">
+      <span class="code">N1a</span>
+      <span class="text">
+        N1a: micrometastase (klinisch occult)
+        <div class="subline">N1: metastase in één regionale lymfeklier of locoregionale metastase zonder lymfekliermetastasen.</div>
+      </span>
+    </div>
+
+    <div class="item" data-group="N" data-value="N1b"
+         title="N1: metastase in één regionale lymfeklier of locoregionale metastase zonder lymfekliermetastasen — N1b: macrometastase (klinisch detecteerbaar)">
+      <span class="code">N1b</span>
+      <span class="text">
+        N1b: macrometastase (klinisch detecteerbaar)
+        <div class="subline">N1: metastase in één regionale lymfeklier of locoregionale metastase zonder lymfekliermetastasen.</div>
+      </span>
+    </div>
+
+    <div class="item" data-group="N" data-value="N1c"
+         title="N1: metastase in één regionale lymfeklier of locoregionale metastase zonder lymfekliermetastasen — N1c: in-transit metastasen of satellieten zonder aangedane lymfeklieren">
+      <span class="code">N1c</span>
+      <span class="text">
+        N1c: in-transit metastasen of satellieten zonder aangedane lymfeklieren
+        <div class="subline">N1: metastase in één regionale lymfeklier of locoregionale metastase zonder lymfekliermetastasen.</div>
+      </span>
+    </div>
+
+    <div class="item" data-group="N" data-value="N2a"
+         title="N2: metastase in twee of drie regionale lymfeklieren of locoregionale metastasen met lymfekliermetastasen — N2a: micrometastase (klinisch occult)">
+      <span class="code">N2a</span>
+      <span class="text">
+        N2a: micrometastase (klinisch occult)
+        <div class="subline">N2: metastase in twee of drie regionale lymfeklieren of locoregionale metastasen met lymfekliermetastasen.</div>
+      </span>
+    </div>
+
+    <div class="item" data-group="N" data-value="N2b"
+         title="N2: metastase in twee of drie regionale lymfeklieren of locoregionale metastasen met lymfekliermetastasen — N2b: macrometastase (klinisch detecteerbaar)">
+      <span class="code">N2b</span>
+      <span class="text">
+        N2b: macrometastase (klinisch detecteerbaar)
+        <div class="subline">N2: metastase in twee of drie regionale lymfeklieren of locoregionale metastasen met lymfekliermetastasen.</div>
+      </span>
+    </div>
+
+    <div class="item" data-group="N" data-value="N2c"
+         title="N2: metastase in twee of drie regionale lymfeklieren of locoregionale metastasen met lymfekliermetastasen — N2c: in-transit metastasen of satellieten met enkel één regionale lymfekliermetastase">
+      <span class="code">N2c</span>
+      <span class="text">
+        N2c: in-transit metastasen of satellieten met enkel één regionale lymfekliermetastase
+        <div class="subline">N2: metastase in twee of drie regionale lymfeklieren of locoregionale metastasen met lymfekliermetastasen.</div>
+      </span>
+    </div>
+
+    <div class="item" data-group="N" data-value="N3a"
+         title="N3: metastase in vier of meer regionale lymfeklieren, of gematteerde metastatische regionale lymfeklieren, of satelliet(en)/in-transit-metastasen met twee of meer regionale lymfeklieren — N3a: micrometastase (klinisch occult)">
+      <span class="code">N3a</span>
+      <span class="text">
+        N3a: micrometastase (klinisch occult)
+        <div class="subline">N3: metastase in vier of meer regionale lymfeklieren, of gematteerde metastatische regionale lymfeklieren, of satelliet(en) of in-transit-metastasen met twee of meer regionale lymfeklieren.</div>
+      </span>
+    </div>
+
+    <div class="item" data-group="N" data-value="N3b"
+         title="N3: metastase in vier of meer regionale lymfeklieren, of gematteerde metastatische regionale lymfeklieren, of satelliet(en)/in-transit-metastasen met twee of meer regionale lymfeklieren — N3b: macrometastase (klinisch detecteerbaar)">
+      <span class="code">N3b</span>
+      <span class="text">
+        N3b: macrometastase (klinisch detecteerbaar)
+        <div class="subline">N3: metastase in vier of meer regionale lymfeklieren, of gematteerde metastatische regionale lymfeklieren, of satelliet(en) of in-transit-metastasen met twee of meer regionale lymfeklieren.</div>
+      </span>
+    </div>
+
+    <div class="item" data-group="N" data-value="N3c"
+         title="N3: metastase in vier of meer regionale lymfeklieren, of gematteerde metastatische regionale lymfeklieren, of satelliet(en)/in-transit-metastasen met twee of meer regionale lymfeklieren — N3c: in-transit metastasen of satellieten met twee of meer regionale lymfekliermetastasen">
+      <span class="code">N3c</span>
+      <span class="text">
+        N3c: in-transit metastasen of satellieten met twee of meer regionale lymfekliermetastasen
+        <div class="subline">N3: metastase in vier of meer regionale lymfeklieren, of gematteerde metastatische regionale lymfeklieren, of satelliet(en) of in-transit-metastasen met twee of meer regionale lymfeklieren.</div>
+      </span>
+    </div>
+  </div>
+
+  <div class="section">
+    <b>M – Metastasen op afstand</b>
+
+    <div class="item" data-group="M" data-value="M0" title="M0: geen metastasen op afstand">
+      <span class="code">M0</span><span class="text">geen afstandsmetastasen</span>
+    </div>
+
+    <div class="item" data-group="M" data-value="M1" title="M1: metastasen op afstand">
+      <span class="code">M1</span><span class="text">afstandsmetastasen</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- AANGEPAST: Klinische scenario's als checkboxes -->
+<div class="section">
+  <b>Klinische scenario’s (voor beeldvorming)</b>
+
+  <label class="checkRow" id="c1Row" title="Uitgezaaid/irresectabel primair melanoom">
+    <input type="checkbox" id="c1">
+    <span class="text">Uitgezaaid/irresectabel primair melanoom</span>
+  </label>
+
+  <label class="checkRow" id="c2Row" title="Onbekende lokalisatie primair melanoom">
+    <input type="checkbox" id="c2">
+    <span class="text">Onbekende lokalisatie primair melanoom</span>
+  </label>
+
+  <label class="checkRow" id="c3Row" title="Palpabele melanoom lymfekliermetastase">
+    <input type="checkbox" id="c3">
+    <span class="text">Palpabele melanoom lymfekliermetastase</span>
+  </label>
+
+  <div class="note" id="cNote"></div>
+</div>
+
+<div class="section">
+  <b>Conclusie</b>
+  <div class="result" id="output"></div>
+</div>
+
+<script>
+  let state = { T:null, N:null, M:null, clinicalScenario:false };
+  const S = (...xs)=>new Set(xs);
+
+  function computeClinicalScenario(){
+    const any = document.getElementById("c1").checked ||
+                document.getElementById("c2").checked ||
+                document.getElementById("c3").checked;
+    state.clinicalScenario = any;
+
+    // highlight rows if checked
+    [["c1","c1Row"],["c2","c2Row"],["c3","c3Row"]].forEach(([id,rowId])=>{
+      const row = document.getElementById(rowId);
+      row.classList.toggle("active", document.getElementById(id).checked);
+    });
+
+    const note = document.getElementById("cNote");
+    note.innerHTML = any
+      ? "<b>Status:</b> één of meer klinische scenario’s aanwezig."
+      : "<b>Status:</b> geen van de klinische scenario’s aanwezig.";
+  }
+
+  function bepaalStadium(T,N,M){
+    if(!T || !N || !M) return "?";
+    if(N === "NX") return "?";
+    if(M === "M1") return "IV";
+    if(M !== "M0") return "?";
+
+    if(T === "Tis" && N === "N0") return "0";
+
+    if(N === "N0"){
+      if(S("T1a","T1b").has(T)) return "IA";
+      if(T === "T2a") return "IB";
+      if(S("T2b","T3a").has(T)) return "IIA";
+      if(S("T3b","T4a").has(T)) return "IIB";
+      if(T === "T4b") return "IIC";
+    }
+
+    if(S("T1a","T1b","T2a").has(T) && S("N1a","N2a").has(N)) return "IIIA";
+    if(S("T1a","T1b","T2a").has(T) && S("N1b","N1c","N2b").has(N)) return "IIIB";
+    if(S("T2b","T3a").has(T) && S("N1a","N1b","N1c","N2a","N2b").has(N)) return "IIIB";
+
+    if(S("T1a","T1b","T2a","T2b","T3a").has(T) && S("N2c","N3a","N3b","N3c").has(N)) return "IIIC";
+    if(S("T3b","T4a").has(T) && (N !== "N0")) return "IIIC";
+    if(T === "T4b" && S("N1a","N1b","N1c","N2a","N2b","N2c").has(N)) return "IIIC";
+
+    if(T === "T4b" && S("N3a","N3b","N3c").has(N)) return "IIID";
+
+    return "?";
+  }
+
+  function reExcisieAdvies(T){
+    if(!T) return "";
+    if(T === "Tis") return "Therapeutische re-excisie: marge 0,5 cm.";
+    if(T.startsWith("T1") || T.startsWith("T2")) return "Therapeutische re-excisie: marge 1 cm (Breslow t/m 2 mm).";
+    if(T.startsWith("T3") || T.startsWith("T4")) return "Therapeutische re-excisie: marge 2 cm (Breslow > 2 mm).";
+    return "";
+  }
+
+  function schildwachtAdvies(T){
+    if(!T) return "";
+    if(T === "Tis" || T === "T1a") return "Schildwachtklierprocedure: geen indicatie.";
+    return "Schildwachtklierprocedure: bespreek met patiënt (pT1b of hoger).";
+  }
+
+  function followUpAdvies(stadium){
+    if(stadium === "0" || stadium === "IA"){
+      return "Follow-up: éénmalig uitleg over het melanoom en het risico van UV-straling op de huid. Hierna geen standaard follow-up geïndiceerd.";
+    }
+    if(stadium === "IB"){
+      return "Follow-up stadium IB: controleer éénmaal per jaar gedurende 5 jaar met onderzoek van het litteken, de regionale lymfeklieren en de huid.";
+    }
+    if(stadium === "IIA"){
+      return "Follow-up stadium IIA: jaar 1–2 iedere 6 maanden; jaar 3–5 iedere 12 maanden. Onderzoek van litteken, regionale lymfeklieren en huid. Daarna alleen op indicatie.";
+    }
+    if(stadium === "IIB" || stadium === "IIC"){
+      return "Follow-up stadium IIB/IIC: jaar 1–2 iedere 4 maanden; jaar 3 iedere 6 maanden; jaar 4–5 iedere 12 maanden. Onderzoek van litteken, regionale lymfeklieren en huid. Daarna alleen op indicatie.";
+    }
+    if(stadium === "IIIA"){
+      return "Follow-up stadium IIIA zónder adjuvante systemische therapie (MELFO): eerste 2 jaar iedere 4 maanden; jaar 3 iedere 6 maanden; jaar 4–5 iedere 12 maanden. Alleen onderzoek van litteken, regionale lymfeklieren en huid. Daarna op indicatie.";
+    }
+    if(stadium === "IIIB" || stadium === "IIIC" || stadium === "IIID"){
+      return "Follow-up stadium IIIB/IIIC/IIID zónder adjuvante systemische therapie: eerste 2 jaar iedere 4 maanden met ceCT thorax-abdomen*; jaar 3 iedere 6 maanden zonder beeldvorming; jaar 4–5 iedere 12 maanden zonder beeldvorming. Daarna op indicatie. *Verricht aanvullend ceCT-hals bij primair melanoom in hoofd-hals gebied. Overweeg PET/CT bij hoog risico op recidief of (verdenking) recidief in ledematen.";
+    }
+    if(stadium === "IV"){
+      return "Follow-up stadium IV: follow-up en behandeling volgens individueel oncologisch beleid.";
+    }
+    return "Follow-up: geen specifiek schema ingevoerd voor dit stadium op basis van de aangeleverde gegevens.";
+  }
+
+  function beeldvormingAdvies(T, N, M, clinicalScenario){
+    if(!T || !N || !M) return "";
+
+    // Als één of meer klinische scenario’s: direct M-stadium bepalen
+    if(clinicalScenario){
+      return [
+        "Beeldvorming t.b.v. stadiëring (klinisch scenario aanwezig):",
+        "Bepaal M-stadium met <b>18FDG PET-CT</b> bij voorkeur gecombineerd met <b>ceCT thorax-abdomen</b>.",
+        "<span class='muted'>Overweeg aanvullend ceCT-hals bij primair melanoom in hoofd-hals gebied.</span>"
+      ].join("<br>");
+    }
+
+    // Bij M1 extra advies
+    if(M === "M1"){
+      return [
+        "Beeldvorming bij M1:",
+        "<b>MRI-hersenen</b> + <b>ceCT thorax-abdomen</b> indien nog niet verricht (of wanneer er geen metastase laesies zichtbaar zijn op non-ce CT bij 18FDG PET-CT)."
+      ].join("<br>");
+    }
+
+    // M0: verdere stappen op basis van T/N
+    if(M === "M0"){
+      if(T === "Tis" || T === "T1a") return "Geen verder beeldvormend onderzoek.";
+
+      if(N === "N0") return "Geen verder beeldvormend onderzoek.";
+
+      if(N === "N1a" || N === "N2a"){
+        return [
+          "Bij <b>N1a of N2a</b>:",
+          "Overweeg beeldvormend onderzoek achterwege te laten bij micrometastase in schildwachtklier <b>&lt; 1 mm</b>.",
+          "Verricht beeldvormend onderzoek bij micrometastase <b>≥ 1 mm</b>."
+        ].join("<br>");
+      }
+
+      if(S("N1b","N1c","N2b","N2c","N3a","N3b","N3c").has(N)){
+        return [
+          "Bepaal M-stadium met <b>18FDG PET-CT</b> bij voorkeur gecombineerd met <b>ceCT thorax-abdomen</b>.",
+          "<span class='muted'>Overweeg aanvullend ceCT-hals bij primair melanoom in hoofd-hals gebied.</span>"
+        ].join("<br>");
+      }
+
+      if(N === "NX"){
+        return "N-stadium is NX: bepaal N-stadium (o.a. schildwachtklierprocedure) alvorens beeldvorming conform schema te adviseren.";
+      }
+
+      return "Geen eenduidig beeldvormingsadvies op basis van gekozen TNM.";
+    }
+
+    return "";
+  }
+
+  function update(){
+    const Tdisp = state.T || "Tx";
+    const Ndisp = state.N || "Nx";
+    const Mdisp = state.M || "Mx";
+
+    let html = `<div><b>TNM:</b> ${Tdisp} ${Ndisp} ${Mdisp}</div>`;
+
+    const all = !!(state.T && state.N && state.M);
+    if(all){
+      const st = bepaalStadium(state.T, state.N, state.M);
+      html += `<div style="margin-top:8px;"><b>Stadium:</b> ${
+        st === "?" ? `<span class="muted">niet eenduidig op basis van gekozen TNM</span>` : `Stadium ${st}`
+      }</div>`;
+
+      html += `<h4>Therapeutische re-excisie</h4>${reExcisieAdvies(state.T) || '<span class="muted">—</span>'}`;
+      html += `<h4>Schildwachtklierprocedure</h4>${schildwachtAdvies(state.T) || '<span class="muted">—</span>'}`;
+
+      const img = beeldvormingAdvies(state.T, state.N, state.M, state.clinicalScenario);
+      html += `<h4>Beeldvorming (stadiëring)</h4>${img || '<span class="muted">—</span>'}`;
+
+      html += `<h4>Follow-up</h4>${followUpAdvies(st) || '<span class="muted">—</span>'}`;
+    } else {
+      html += `<div class="muted" style="margin-top:8px;">Selecteer T, N en M om stadium en adviezen te tonen.</div>`;
+    }
+
+    document.getElementById("output").innerHTML = html;
+  }
+
+  // Clicks (T/N/M) - single select
+  document.querySelectorAll(".item").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      const g = el.dataset.group;
+      document.querySelectorAll(`.item[data-group="${g}"]`).forEach(x=>x.classList.remove("active"));
+      el.classList.add("active");
+      state[g] = el.dataset.value;
+      update();
+    });
+  });
+
+  // Checkbox scenario logic
+  ["c1","c2","c3"].forEach(id=>{
+    const cb = document.getElementById(id);
+    const row = cb.closest(".checkRow");
+
+    // make row clickable
+    row.addEventListener("click", (e)=>{
+      // prevent double toggle when clicking checkbox itself
+      if(e.target.tagName.toLowerCase() !== "input"){
+        cb.checked = !cb.checked;
+      }
+      computeClinicalScenario();
+      update();
+    });
+
+    cb.addEventListener("change", ()=>{
+      computeClinicalScenario();
+      update();
+    });
+  });
+
+  computeClinicalScenario();
+  update();
+</script>
+
+</body>
+</html>
